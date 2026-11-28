@@ -1,0 +1,46 @@
+{
+  "files": {
+    "ur_rag/crc_math.py": {
+      "bytes": 5585,
+      "execution": "unchanged complete module; no loader function called",
+      "sha256": "cc8cc3618986544248541e5b6163983c07dcfacd0430545aca38cbd44df09893"
+    },
+    "ur_rag/data.py": {
+      "bytes": 11687,
+      "execution": "unchanged complete module; no loader function called",
+      "sha256": "dcec9866073f2c944950eb2fe9f873d72a8b7469cda6a246f7850f90f80ce07a"
+    },
+    "ur_rag/offline.py": {
+      "bytes": 15387,
+      "execution": "unchanged complete module; no loader function called",
+      "sha256": "04cb7e446d6f2e42a21fd495c3d28f9c4b04aaafe6e357bbc154d5b63ac212fb"
+    },
+    "ur_rag/online.py": {
+      "bytes": 12701,
+      "selected_ast": {
+        "CRAGUnifiedController": "480ee61dcbd0eb254570b1f3a04d0e9d36c557cdb6c2aa01e42c66d5386ba615",
+        "_as_float_or_nan": "3b0f4c41de57da2c797bed47fcef12a43e780464d9af88a5269cdd27e2093957",
+        "_get_meta": "f5ef23d8c0a89d5fee8547a7927e392db0c555186162ea04a4fe1d2b16bf1725",
+        "_missing_feature_warnings": "9f0a9793d158d5c6de3ca8bc939b6c4f966e847e4067d5e7a7eac12b7810ef8f",
+        "_policy_expected_features": "0274a4c75efbc016375fb4c96812e142358a328ccb2fc42904765e5a8607c13a",
+        "_safe_float": "49d433737ad9e29a9e800ed6908fdb1fdb9d1620a59ee48c2cad7886aa6bb094",
+        "_sanitize_retrieval_score": "0f8e65b6238f5d81c26fe01259203dc8c5f319b3c32aa4e9c0eaa6c29aba580a",
+        "_sanitize_semantic_entropy": "17d9b01afc1ebd09f721ae65a5b03bf0ce6753fc278849955051b93266fd14aa",
+        "_se_is_valid_res": "812fca385a200ea5e95932711663d83d8d3ea54127636a7c10d02e74f75b6671",
+        "_to_public_optional": "562bc1e60172c3d40061a7a71563c55833439c07bb728fffac24f1dfc2b88815",
+        "_unified_risk_if_available": "4c49ee48698f230f0f8bc0d72cc8b773b626c0fa49578ca12fa0e1476309c80a"
+      },
+      "sha256": "359e068a8eea404e07a90fb28f1f0f9ea5195b379f58764a36facb538ff92392"
+    },
+    "ur_rag/rag_types.py": {
+      "bytes": 529,
+      "execution": "unchanged complete module; no loader function called",
+      "sha256": "26bcbe4adf444d42aa3019ed8b5b672ea8f4061eb1fea04945c21e8f9e100393"
+    }
+  },
+  "omitted": [
+    "package initializer",
+    "heavy backend and verifier imports"
+  ],
+  "pin": "02148083f935639db78eca8449979ad0d82bb266"
+}

@@ -1,0 +1,27 @@
+{
+  "calibration_fixtures": 16,
+  "case_method_pairs": 28996,
+  "cases": 2636,
+  "cohorts": {
+    "main_product": 2500,
+    "runtime_boundary": 64,
+    "schema_boundary": 72
+  },
+  "maximum_backend_calls": 57992,
+  "methods": [
+    "native",
+    "warnings_only",
+    "schema_only",
+    "bound_only",
+    "features_only",
+    "snapshot_only",
+    "bound_features",
+    "bound_snapshot",
+    "features_snapshot",
+    "contract",
+    "strict_manifest"
+  ],
+  "model_forwards": 0,
+  "policy_calibration_fixtures": 16,
+  "state": "prospective; zero scored census cases"
+}
