@@ -1,0 +1,12 @@
+{
+  "bindings": {
+    "cases_sha256": "351f0cee3d3c9d8cd87029c8cd2112ce9340d7dc4497b6f7fdfdf3c14919bd53",
+    "environment_sha256": "983ada90c08783a18a5ae9548c834d973bdd702206fc8e46d31c268f347e19e7",
+    "freeze_sha256": "b14cdb44c79ca01637c66a52e27e08e9de0537ca0671681f66b438bf1eb8b116",
+    "native_bodies_sha256": "1e6fc9f162417cb7ca907c10e01a367e4094bb8efe76391dcf8b786bcc71943a"
+  },
+  "pid": 3627,
+  "planned_calibration_jobs": 32,
+  "planned_routing_rows": 28996,
+  "utc": "2026-11-28T18:25:45.366358+00:00"
+}
