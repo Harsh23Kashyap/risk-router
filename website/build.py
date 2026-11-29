@@ -282,12 +282,13 @@ def main():
         (ROOT / "results/validation.json").read_bytes()
     )
     error = (
-        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/risk-router/"><meta name="robots" content="noindex"><title>Page not found · Risk Router</title><style id="ui-page-styles">'
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/risk-router/"><meta name="robots" content="noindex"><title>Page not found · Risk Router</title><link rel="preload" href="fonts/barlow/barlow-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/barlow-condensed/barlow-condensed-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin><style id="ui-page-styles">'
         + values["STYLES"]
         + '</style></head><body><main id="ui-content" class="wrap error-page"><p class="eyebrow">Risk Router · page not found</p><h1>This route is outside the saved suite</h1><p>The complete authored census and native records are available on the main page.</p><a class="primary" href="/risk-router/">Return to the saved routes</a><button type="button" id="theme-toggle" aria-pressed="false">Dark theme</button></main>'
         + values["EDITOR"]
         + '<script>function syncTheme(){const dark=document.documentElement.dataset.theme==="dark";const button=document.getElementById("theme-toggle");button.textContent=dark?"Light theme":"Dark theme";button.setAttribute("aria-pressed",String(dark));}try{document.documentElement.dataset.theme=localStorage.getItem("risk-router-theme")==="dark"?"dark":"light";}catch{document.documentElement.dataset.theme="light";}syncTheme();document.getElementById("theme-toggle").addEventListener("click",()=>{const theme=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;try{localStorage.setItem("risk-router-theme",theme);}catch{}syncTheme();});</script></body></html>'
     )
+    markup.check_page(error, "")
     (destination / "404.html").write_text(error)
     print(
         json.dumps(

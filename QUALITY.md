@@ -1,6 +1,6 @@
 # Quality and delivery record
 
-Recorded on 29 November 2026 UTC. The native browser checks below were captured on 28 November UTC. Public deployment and hosted performance measurement are pending at this review commit.
+The initial local review was recorded on 29 November 2026 UTC, using native browser checks captured on 28 November UTC. Subsequent publication, the first measured performance defect and its active repair are recorded below.
 
 ## Scientific evidence
 
@@ -12,7 +12,7 @@ These checks establish the saved conformance evidence described in FINDINGS.md. 
 
 The Python 3.11.14 builder first audits the saved bank and compares the complete report with the committed validation. It checks the main page's literal application ID bindings before replacing the build output. The Node check passed all 2,636 input projections, 28,996 native route projections and 384 separately authored browser scenarios. It also passed 60 literal DOM bindings, 94 unique IDs, two missing-label regressions and a duplicate-ID regression. These are application checks, with zero new native or model calls.
 
-The current local runtime has these SHA256 identities:
+The first published runtime has these SHA256 identities:
 
 | File | SHA256 |
 | --- | --- |
@@ -59,6 +59,18 @@ One local rebuild used an unpinned shell interpreter and failed the native AST-i
 
 ## Publication boundary
 
-This record precedes public repository creation. The parent must review the explicit publication inventory and reachable history before push. Papers, private QA, voice/profile material, owner application documents, correspondence and unselected upstream files are excluded. Generated site output is rebuilt by CI from the reviewed source and saved evidence.
+At the initial review, public repository creation still required the parent's explicit inventory/history review. That review subsequently approved the 73-file scope described below. Papers, private QA, voice/profile material, owner application documents, correspondence and unselected upstream files are excluded. Generated site output is rebuilt by CI from the reviewed source and saved evidence.
 
-After publication, exact-head CI, the actual Pages artifact and hosted asset bytes must be checked separately. A dated official mobile/desktop PageSpeed Insights measurement will be added here after the site is public. No hosted score, field-user measurement or delivery success is claimed at this stage. No outreach message has been sent.
+Exact-head CI, the actual Pages artifact and hosted asset bytes are checked separately. The dated official mobile/desktop measurements below are laboratory evidence, without field-user data. No outreach message has been sent.
+
+## First hosted measurement and layout repair
+
+The reviewed implementation at `67fd7917c3a43a3eb5417a455e31ca9298a827db` passed CI/Pages run `46235531176`. All 60 hosted files matched the actual CI artifact, whose ZIP SHA256 also matched GitHub's recorded digest. Canonical-root HTTP 200 and custom missing-route HTTP 404 bodies matched that artifact. Root separately exercised hosted Native and strict-manifest choices for M0001.
+
+The first official PageSpeed Insights report is `lsz4df1ha6erdfmglwzc15`, dated 29 November 2026 at 12:28:24 IST, using Lighthouse 13.6.0. It has no CrUX field dataset. Mobile performance was 89 and desktop 94; accessibility, best practices and SEO were 100 on both. Mobile FCP/LCP were 959ms, TBT 0ms, displayed CLS 0.226 and Speed Index 2,239ms. Desktop FCP/LCP were 280ms, TBT 0ms, displayed CLS 0.152 and Speed Index 467ms. This first report is retained, not replaced with a favorable rerun.
+
+The layout-shift diagnostic identified the opening lead paragraph. Inspection found that the heading and body faces were preloaded but still used `font-display: swap`, permitting their different fallback/custom metrics to reflow the opening. The revision changes all faces to optional, retains the two critical preloads and adds them to the missing page. Headings also wrap safely when a slow first navigation retains fallback text. This follows the browser's documented [preload/optional font guidance](https://web.dev/articles/preload-optional-fonts). This is a specific runtime change, with native reflow checks completed below; a second official measurement remains pending. The scientific package and measured results are unchanged.
+
+The first four revised font-metric fixtures fit a 390px frame at 250% text, using either normal font selection or an explicitly authored system-font-family override. That override checks fallback geometry; it is not a real blocked-font-download experiment. It exposed an unfocused skip link peeking over the brand because its tall wrapped box exceeded the fixed negative top offset. The link now hides by its own height and reveals on focus, with viewport-bounded width. Fresh native evidence at 390px/250% fallback measured its hidden top at −253.25px and bottom at −16px. Actual Tab focused and revealed it at top 16px/bottom 253.25px; Return reached the saved-route inspector. The private srcdoc fixture navigated to its real base URL at `/dist/#route-desk`, a navigation distinct from keeping the injected fixture in place.
+
+The font-policy guard rejects a late-swap face or missing critical preload in two authored regressions. Both pages have five optional faces and two critical font preloads. All 28,996 route projections, 384 browser scenarios and ID checks still pass. Revised local main SHA256 is `902ef696dc611e89ddd55de9e1882ce5b265e610dd05c168e301475837a84b60`; missing-page SHA256 is `07449dc6940bc3d9183b4dfdfbe149238fd3970cec5232d9a1f67a22a0b07d80`. App/model bytes are unchanged. Revised deployment, hosted-byte proof and second official performance measurement are pending at this entry.

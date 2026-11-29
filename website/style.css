@@ -2,33 +2,33 @@
   font-family: Barlow;
   src: url("fonts/barlow/barlow-normal-400-latin.woff2") format("woff2");
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: Barlow;
   src: url("fonts/barlow/barlow-normal-500-latin.woff2") format("woff2");
   font-weight: 500;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: Barlow;
   src: url("fonts/barlow/barlow-normal-600-latin.woff2") format("woff2");
   font-weight: 600;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Barlow Condensed";
   src: url("fonts/barlow-condensed/barlow-condensed-normal-500-latin.woff2")
     format("woff2");
   font-weight: 500;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Barlow Condensed";
   src: url("fonts/barlow-condensed/barlow-condensed-normal-600-latin.woff2")
     format("woff2");
   font-weight: 600;
-  font-display: swap;
+  font-display: optional;
 }
 :root {
   --bg: #f1f2ed;
@@ -143,6 +143,7 @@ h3 {
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 600;
   line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 h1 {
   font-size: calc(68px * var(--font-scale));
@@ -237,14 +238,16 @@ figcaption {
 .skip-link {
   position: fixed;
   left: 20px;
-  top: -160px;
+  top: 16px;
+  max-width: calc(100vw - 40px);
+  transform: translateY(calc(-100% - 32px));
   z-index: 2000;
   background: var(--paper);
   padding: 12px 16px;
   border: 2px solid var(--accent);
 }
 .skip-link:focus {
-  top: 16px;
+  transform: none;
 }
 .site-nav {
   display: flex;

@@ -17,3 +17,5 @@ Manual route playback moves one marker through a finite sequence. Saved route st
 The private three-direction board, screenshots, browser fixtures, axe library and raw QA reports are excluded from the public site. They are review evidence rather than runtime dependencies. Papers and unselected upstream files are also excluded. The selected MIT native source and its original notice remain in the repository for source verification.
 
 The interface was built with Codex assistance, visibly credited on the page. Design-review references and their attribution appear in `THIRD_PARTY_NOTICES.md`.
+
+After the first hosted layout-shift measurement, the page's five font faces use `font-display: optional`. Both pages preload the regular body and semibold display faces. A slow first navigation may retain system fallback text for that page instead of swapping its metrics after paint. The original acquired font-face reference files and OFL notices remain intact; the page loading policy lives in the owned `style.css`.
