@@ -5,4 +5,7 @@ papers/
 sources/
 analysis/
 website/qa/
+website/dist/
+PROTOCOL_DRAFT.md
+FEASIBILITY.md
 .DS_Store
