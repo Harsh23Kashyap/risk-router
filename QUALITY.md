@@ -1,6 +1,6 @@
 # Quality and delivery record
 
-The initial local review was recorded on 29 November 2026 UTC, using native browser checks captured on 28 November UTC. Subsequent publication, the first measured performance defect and its active repair are recorded below.
+The initial local review was recorded on 29 November 2026 UTC, using native browser checks captured on 28 November UTC. Subsequent publication, the first measured performance defect, its deployed repair and the second official measurement are recorded below.
 
 ## Scientific evidence
 
@@ -69,8 +69,25 @@ The reviewed implementation at `67fd7917c3a43a3eb5417a455e31ca9298a827db` passed
 
 The first official PageSpeed Insights report is `lsz4df1ha6erdfmglwzc15`, dated 29 November 2026 at 12:28:24 IST, using Lighthouse 13.6.0. It has no CrUX field dataset. Mobile performance was 89 and desktop 94; accessibility, best practices and SEO were 100 on both. Mobile FCP/LCP were 959ms, TBT 0ms, displayed CLS 0.226 and Speed Index 2,239ms. Desktop FCP/LCP were 280ms, TBT 0ms, displayed CLS 0.152 and Speed Index 467ms. This first report is retained, not replaced with a favorable rerun.
 
-The layout-shift diagnostic identified the opening lead paragraph. Inspection found that the heading and body faces were preloaded but still used `font-display: swap`, permitting their different fallback/custom metrics to reflow the opening. The revision changes all faces to optional, retains the two critical preloads and adds them to the missing page. Headings also wrap safely when a slow first navigation retains fallback text. This follows the browser's documented [preload/optional font guidance](https://web.dev/articles/preload-optional-fonts). This is a specific runtime change, with native reflow checks completed below; a second official measurement remains pending. The scientific package and measured results are unchanged.
+The layout-shift diagnostic identified the opening lead paragraph. Inspection found that the heading and body faces were preloaded but still used `font-display: swap`, permitting their different fallback/custom metrics to reflow the opening. The revision changes all faces to optional, retains the two critical preloads and adds them to the missing page. Headings also wrap safely when a slow first navigation retains fallback text. This follows the browser's documented [preload/optional font guidance](https://web.dev/articles/preload-optional-fonts). This is a specific runtime change, with native reflow checks completed below. The scientific package and measured results are unchanged.
 
 The first four revised font-metric fixtures fit a 390px frame at 250% text, using either normal font selection or an explicitly authored system-font-family override. That override checks fallback geometry; it is not a real blocked-font-download experiment. It exposed an unfocused skip link peeking over the brand because its tall wrapped box exceeded the fixed negative top offset. The link now hides by its own height and reveals on focus, with viewport-bounded width. Fresh native evidence at 390px/250% fallback measured its hidden top at −253.25px and bottom at −16px. Actual Tab focused and revealed it at top 16px/bottom 253.25px; Return reached the saved-route inspector. The private srcdoc fixture navigated to its real base URL at `/dist/#route-desk`, a navigation distinct from keeping the injected fixture in place.
 
-The font-policy guard rejects a late-swap face or missing critical preload in two authored regressions. Both pages have five optional faces and two critical font preloads. All 28,996 route projections, 384 browser scenarios and ID checks still pass. Revised local main SHA256 is `902ef696dc611e89ddd55de9e1882ce5b265e610dd05c168e301475837a84b60`; missing-page SHA256 is `07449dc6940bc3d9183b4dfdfbe149238fd3970cec5232d9a1f67a22a0b07d80`. App/model bytes are unchanged. Revised deployment, hosted-byte proof and second official performance measurement are pending at this entry.
+The font-policy guard rejects a late-swap face or missing critical preload in two authored regressions. Both pages have five optional faces and two critical font preloads. All 28,996 route projections, 384 browser scenarios and ID checks still pass. Revised main SHA256 is `902ef696dc611e89ddd55de9e1882ce5b265e610dd05c168e301475837a84b60`; missing-page SHA256 is `07449dc6940bc3d9183b4dfdfbe149238fd3970cec5232d9a1f67a22a0b07d80`. App/model bytes are unchanged.
+
+## Repaired deployment and second official measurement
+
+The repaired implementation is `b772c9d41387b518e98a893e2d43b24e331a4343`. Its exact-head CI/Pages run `46237399281` succeeded. Actual artifact `15300642529` has ZIP SHA256 `3c2b36de54e4870d28883cca375011e90029628ed15aba0326cb83b593d01612`, matching GitHub's recorded digest. All 60 runtime files, 36,636,639 bytes, matched the local build and hosted HTTP bodies. The canonical root and custom 404 bodies also matched. This proof is separate from the earlier implementation's artifact.
+
+The second existing report was read after the owner unlocked the Mac; it was not restarted. Report [8juxluqelje3rqjns6t6vh](https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-risk-router/8juxluqelje3rqjns6t6vh?form_factor=mobile) is dated **29 November 2026, 12:52:25 IST**, Lighthouse 13.6.0. There is still no CrUX field dataset. It measured the repaired implementation above, before the subsequent documentation-only delivery.
+
+| Measurement | Performance | FCP / LCP | TBT | Displayed CLS | Speed Index |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First mobile | 89 | 959 / 959ms | 0ms | 0.226 | 2,239ms |
+| Repaired mobile | 98 | 969 / 969ms | 0ms | 0 | 3,924ms |
+| First desktop | 94 | 280 / 280ms | 0ms | 0.152 | 467ms |
+| Repaired desktop | 100 | 279 / 279ms | 0ms | 0 | 424ms |
+
+Accessibility, best practices and SEO were 100 in both reports on both form factors. The repaired report records zero layout shift; the mobile Speed Index is slower than in the first report. These are two dated laboratory observations, not repeated-sample estimates, field-user evidence or proof that every metric improved. No unchanged measurement was repeated to select a better score. The 53KiB cache-lifetime advisory remains; the measured result did not justify another runtime change.
+
+The original whole-document axe incompletes and manual gaps above remain open. A Lighthouse accessibility score of 100 does not resolve them or establish spoken screen-reader coverage. Final documentation and deployment checks preserve the measured runtime and all 34 scientific files rather than rerunning the research or changing code after this measurement.

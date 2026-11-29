@@ -13,7 +13,7 @@ Audited on 29 November 2026 UTC against UI-SPEC.md, with native browser evidence
 | Spacing | 3/4 | The dispatch grid and responsive wrapping hold, although a twelve-case desktop queue can extend beyond the adjacent detail content. |
 | Experience design | 3/4 | Native selection, recovery, playback and source flows pass; spoken assistive technology and some utility actions remain untested. |
 
-Overall: **19/24**. There is no known unresolved task-blocking defect in the checked flows. The score does not imply complete WCAG coverage or hosted performance validation.
+Overall: **19/24**. There is no known unresolved task-blocking defect in the checked flows. The score does not imply complete WCAG coverage. Dated hosted performance evidence is recorded separately in QUALITY.md.
 
 ## Priority findings
 
@@ -39,4 +39,6 @@ Overall: **19/24**. There is no known unresolved task-blocking defect in the che
 
 The review applied current UI guidance, its six-pillar visual audit and slop check, pinned standalone Unslop, Clean Slop, Humanizer formal-documentation guidance, and UI Skills 0.2.4 routing/accessibility/motion guidance invoked through npx. These are review references, not evidence of human-only authorship. Third-party notices retain the standalone Unslop attribution.
 
-Files reviewed: `template.html`, `style.css`, `app.js`, `model.mjs`, `build.py`, `check_markup.py`, `check.mjs`, `editor.html`, `UI-SPEC.md`, `ASSETS.md`, generated main/404 output and the parent's private screenshots, interaction receipts, geometry and whole-document axe reports. The 34-file scientific package was not cosmetically rewritten after its seal. The subsequent first hosted performance test exposed font-related reflow; its original scores and specific font/skip-link repair are recorded in QUALITY.md. Native normal/fallback reflow and actual Tab/Return checks passed after the repair. A second official performance measurement remains pending.
+Files reviewed: `template.html`, `style.css`, `app.js`, `model.mjs`, `build.py`, `check_markup.py`, `check.mjs`, `editor.html`, `UI-SPEC.md`, `ASSETS.md`, generated main/404 output and the parent's private screenshots, interaction receipts, geometry and whole-document axe reports. The 34-file scientific package was not cosmetically rewritten after its seal. The first hosted performance test exposed font-related reflow; its original scores and specific font/skip-link repair are recorded in QUALITY.md. Native normal/fallback reflow and actual Tab/Return checks passed after the repair.
+
+The already-started second official report, `8juxluqelje3rqjns6t6vh`, was read after the owner unlocked the Mac rather than restarted. It measured implementation `b772c9d41387b518e98a893e2d43b24e331a4343` on 29 November 2026 at 12:52:25 IST: mobile performance **98**, desktop **100**, and accessibility/best practices/SEO **100** on each. Displayed CLS is zero on both. The original 89/94 report and nonzero CLS remain preserved; mobile Speed Index is slower in the repaired report. These dated laboratory results do not erase the unresolved contrast nodes, spoken assistive-technology gaps or untested utility actions. The subsequent delivery changes documentation only and retains the tested runtime bytes.
