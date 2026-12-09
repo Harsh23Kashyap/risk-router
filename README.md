@@ -42,4 +42,4 @@ This project tests strict schema, declared-bound feasibility, enabled input avai
 
 The central manuscript's reported paper-scale comparison is not reproduced here. All local result figures must identify the authored census. Browser what-ifs are local application demonstrations, kept separate from the saved native records.
 
-Built by Harsh Kashyap with Codex assistance. Source notices and self-hosted font licences are retained with their respective files.
+Built by Harsh Kashyap. Source notices and self-hosted font licences are retained with their respective files.
