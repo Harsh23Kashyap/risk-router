@@ -116,7 +116,7 @@ def main():
         old=path.read_text();new=CopyEditor(old).edited()
         # Keep the upgraded theme readable without changing original study sources.
         if path == root/"upgraded/index.html":
-            theme_style = '<style id="reviewed-theme-contrast">body.dark input[type="search"]{background:#303539;color:#f1eeee}</style>'
+            theme_style = '<style id="reviewed-theme-contrast">body.dark input[type="search"]{background:#303539;color:#f1eeee}body.dark input[type="search"]::placeholder{color:#c4cbd4;opacity:1}</style>'
             if "reviewed-theme-contrast" not in new:
                 assert "</head>" in new
                 new=new.replace("</head>",theme_style+"</head>",1)
