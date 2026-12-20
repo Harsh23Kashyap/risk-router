@@ -14,6 +14,9 @@ The native code is pinned to [CMU-AGAI/urrag-hallucination-detection](https://gi
 
 Use Python 3.11.14 and NumPy 2.4.6. For example, with uv:
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 uv venv --python 3.11.14
 uv pip install --python .venv/bin/python -r requirements.lock
